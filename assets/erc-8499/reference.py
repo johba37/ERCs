@@ -70,6 +70,8 @@ def registry(scheme):
     """Input labels and lengths for the SLIP-0027 registry rows used in the examples."""
     if re.fullmatch(r"ML-DSA-(44|65|87)", scheme):
         return [("seed", 32)]
+    if scheme == "leanSPHINCS:160-v1":      # defined in ERC-8499, not in SLIP-0027
+        return [("seed", 32)]
     if re.fullmatch(r"ML-KEM-(512|768|1024)", scheme):
         return [("d", 32), ("z", 32)]
     m = re.fullmatch(r"SLH-DSA-(SHA2|SHAKE)-(128|192|256)[sf]", scheme)
@@ -129,6 +131,9 @@ KEYS = [
     (1, "pace-mldsa65-v1", "ML-DSA-65", 0),
     (0, "example.org/account", "SLH-DSA-SHAKE-128s", 0),
     (0, "example.org/stealth", "ML-KEM-768", 0),
+    (0, "default", "leanSPHINCS:160-v1", 0),
+    (0, "default", "leanSPHINCS:160-v1", 1),
+    (1, "default", "leanSPHINCS:160-v1", 0),
 ]
 
 STATEFUL = (0, "example.org/account", "LMS_SHA256_M32_H10_W4", bytes(range(32)), bytes(range(32, 64)))
